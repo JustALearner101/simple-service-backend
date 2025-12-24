@@ -82,8 +82,13 @@ public partial class ApplicationDbContext : DbContext
     public virtual DbSet<VectorIndex> VectorIndexes { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseNpgsql("Host=aws-1-ap-southeast-1.pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.qoqzwnqnydmebhkezhjt;Password=LjRFGJgGXtQLwWou");
+    {
+        // Kondisi jika optionsBuilder belum terkonfigurasi (misal saat migrasi atau unit test)
+        if (!optionsBuilder.IsConfigured)
+        {
+            // Sebaiknya tidak hardcode di sini. Gunakan environment variables atau jangan override jika sudah diatur di Program.cs
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

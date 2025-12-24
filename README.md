@@ -35,7 +35,13 @@ Proyek ini adalah Web API yang dibangun menggunakan .NET 8.0 dengan arsitektur N
    ```
 
 2. **Konfigurasi Database:**
-   Update string koneksi di file `appsettings.json` atau gunakan `appsettings.Development.json`.
+   Gunakan file `appsettings.Development.json` untuk menyimpan string koneksi lokal Anda. File ini sudah diatur dalam `.gitignore` agar tidak terunggah ke repositori.
+
+   ```json
+   "ConnectionStrings": {
+     "DefaultConnection": "Host=<host>;Database=<db>;Username=<user>;Password=<password>"
+   }
+   ```
 
 3. **Restore Dependencies:**
    ```bash
@@ -51,15 +57,11 @@ Proyek ini adalah Web API yang dibangun menggunakan .NET 8.0 dengan arsitektur N
 5. **Akses Dokumentasi API:**
    Buka browser dan buka `http://localhost:<port>/swagger` untuk melihat dokumentasi Swagger.
 
-## Konfigurasi Database
+## Konfigurasi Keamanan
 
-Pastikan string koneksi di `appsettings.json` sudah benar:
-
-```json
-"ConnectionStrings": {
-  "DefaultConnection": "Host=<host>;Database=<db>;Username=<user>;Password=<password>"
-}
-```
+- **Jangan simpan kredensial di `appsettings.json`**. Gunakan `appsettings.Development.json` untuk pengembangan lokal.
+- Untuk produksi, disarankan menggunakan **Environment Variables**, **Azure Key Vault**, atau **AWS Secrets Manager**.
+- File `.env` juga didukung dan sudah masuk dalam `.gitignore`.
 
 ## Lisensi
 
